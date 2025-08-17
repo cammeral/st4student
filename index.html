@@ -3,381 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>جدولي — Telegram Mini App</title>
-  <!-- Telegram WebApp SDK -->
+  <title>📚 جدولي</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#0f172a;          /* slate-900 */
-      --card:#111827;        /* gray-900 */
-      --muted:#1f2937;       /* gray-800 */
-      --text:#e5e7eb;        /* gray-200 */
-      --sub:#9ca3af;         /* gray-400 */
-      --brand:#22c55e;       /* green-500 */
-      --brand-2:#3b82f6;     /* blue-500 */
-      --danger:#ef4444;      /* red-500 */
-      --warn:#f59e0b;        /* amber-500 */
-      --ok:#10b981;          /* emerald-500 */
-      --radius:18px;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Noto Sans",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji"}
-    .wrap{max-width:1000px;margin:auto;padding:16px}
-    header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-    .title{font-size:22px;font-weight:700}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap}
-    .tab{padding:10px 14px;border:1px solid var(--muted);border-radius:999px;background:transparent;color:var(--text);cursor:pointer}
-    .tab.active{background:var(--brand-2);border-color:var(--brand-2)}
+    body {margin:0; background:#f3f4f6; color:#1f2937; font-family:'Cairo', sans-serif;}
+    .wrap {max-width:1000px; margin:auto; padding:20px;}
+    header {display:flex; justify-content:center; align-items:center; margin-bottom:20px;}
+    .title {font-size:28px; font-weight:700; color:#2563eb;}
 
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.00));border:1px solid #1f2937;border-radius:var(--radius);padding:16px}
-    .row{display:grid;gap:12px}
-    .row.cols-2{grid-template-columns:1fr 1fr}
-    .row.cols-3{grid-template-columns:repeat(3,1fr)}
-    .row.cols-4{grid-template-columns:repeat(4,1fr)}
-    .muted{color:var(--sub);font-size:12px}
+    .tabs {display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; justify-content:center;}
+    .tab {padding:10px 20px; border-radius:999px; background:#e5e7eb; color:#374151; cursor:pointer; border:0; transition:0.3s; font-weight:600;}
+    .tab:hover {background:#d1d5db;}
+    .tab.active {background:#2563eb; color:#fff;}
 
-    input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--muted);background:#0b1220;color:var(--text)}
-    textarea{min-height:140px;resize:vertical}
-    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--muted);border-radius:14px;overflow:hidden}
-    th,td{padding:10px;border-bottom:1px solid var(--muted);text-align:center}
-    thead th{background:#0b1220}
-    tbody tr:nth-child(odd){background:rgba(255,255,255,.02)}
+    .card {background:#ffffff; border-radius:20px; padding:20px; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}  
+    .row {display:grid; gap:12px; margin-bottom:12px;}
+    .row.cols-3 {grid-template-columns:repeat(3,1fr) auto;}
 
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--muted);color:var(--text);background:#0b1220;cursor:pointer}
-    .btn.primary{background:var(--brand-2);border-color:var(--brand-2)}
-    .btn.success{background:var(--brand);border-color:var(--brand)}
-    .btn.warn{background:var(--warn);border-color:var(--warn)}
-    .btn.danger{background:var(--danger);border-color:var(--danger)}
+    input, select, textarea {width:100%; padding:10px 36px 10px 10px; border-radius:10px; border:1px solid #d1d5db; background:#fff; color:#111827; font-size:14px; position:relative;}
+    input:focus, textarea:focus {outline:none; border-color:#2563eb; box-shadow:0 0 0 2px rgba(37,99,235,0.2);}
 
-    .days{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
-    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--muted);cursor:pointer}
-    .chip.active{background:var(--ok);border-color:var(--ok)}
+    .input-icon {position:relative;}
+    .input-icon span {position:absolute; top:50%; left:10px; transform:translateY(-50%); font-size:14px; opacity:0.6;}
 
-    footer{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
-    .hint{font-size:12px;color:var(--sub)}
+    table {width:100%; border-collapse:collapse; margin-top:10px; border-radius:12px; overflow:hidden;}
+    th, td {padding:10px; border-bottom:1px solid #e5e7eb; text-align:center; font-size:14px;}
+    th {background:#f9fafb; font-weight:600;}
+    tr:nth-child(even) td {background:#f3f4f6;}
+    tr:hover td {background:#eef2ff;}
+
+    .btn {padding:8px 14px; border-radius:8px; cursor:pointer; border:0; font-size:14px; transition:0.3s; font-weight:600;}
+    .btn:hover {opacity:0.9; transform:scale(1.05);}
+    .success {background:#22c55e; color:#fff;}
+    .danger {background:#ef4444; color:#fff;}
+    .primary {background:#2563eb; color:#fff; width:100%; margin-top:10px; padding:14px; font-size:16px; border-radius:12px;}
+
+    footer {margin-top:20px;}
+
+    /* Toast */
+    #toast {visibility:hidden; min-width:250px; margin-left:-125px; background:#16a34a; color:#fff; text-align:center; border-radius:12px; padding:14px; position:fixed; z-index:1; left:50%; bottom:30px; font-size:14px; box-shadow:0 4px 10px rgba(0,0,0,0.2);} 
+    #toast.show {visibility:visible; animation:fadein 0.5s, fadeout 0.5s 2.5s;} 
+    @keyframes fadein {from{bottom:0;opacity:0;} to{bottom:30px;opacity:1;}} 
+    @keyframes fadeout {from{bottom:30px;opacity:1;} to{bottom:0;opacity:0;}} 
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="title">📚 جدولي — Mini App</div>
-      <div class="hint" id="userName"></div>
+      <div class="title">📚 جدولي</div>
     </header>
 
     <div class="tabs">
-      <button class="tab active" data-tab="schedule">الجدول الأسبوعي</button>
-      <button class="tab" data-tab="grades">الدرجات الامتحانية</button>
-      <button class="tab" data-tab="notes">ملاحظات</button>
-      <button class="tab" data-tab="backup">نسخ احتياطي</button>
+      <button class="tab active" data-tab="schedule">📅 الجدول</button>
+      <button class="tab" data-tab="grades">📝 الدرجات</button>
+      <button class="tab" data-tab="notes">💡 الملاحظات</button>
+      <button class="tab" data-tab="homeworks">📌 الواجبات</button>
     </div>
 
     <!-- SCHEDULE -->
-    <section id="schedule" class="card" role="region" aria-label="الجدول الأسبوعي">
-      <div class="muted">اختر اليوم ثم أضِف حصة: الوقت، المادة، المكان (اختياري). يتم الحفظ تلقائيًا.</div>
-      <div class="days" id="days"></div>
-
-      <div class="row cols-4" style="margin-bottom:10px">
-        <input id="periodTime" placeholder="مثال: 08:30 - 09:30" />
-        <input id="periodSubject" placeholder="اسم المادة" />
-        <input id="periodPlace" placeholder="المكان / القاعة (اختياري)" />
-        <button class="btn success" id="addPeriod">➕ إضافة حصة</button>
+    <section id="schedule" class="card">
+      <div class="row cols-3">
+        <div class="input-icon"><span>⏰</span><input id="periodTime" placeholder="الوقت" /></div>
+        <div class="input-icon"><span>📘</span><input id="periodSubject" placeholder="المادة" /></div>
+        <button class="btn success" id="addPeriod">➕</button>
       </div>
-
-      <table>
-        <thead><tr><th>#</th><th>الوقت</th><th>المادة</th><th>المكان</th><th>حذف</th></tr></thead>
-        <tbody id="periodsBody"></tbody>
-      </table>
+      <table><thead><tr><th>#</th><th>⏰ الوقت</th><th>📘 المادة</th><th>❌ حذف</th></tr></thead><tbody id="periodsBody"></tbody></table>
     </section>
 
     <!-- GRADES -->
     <section id="grades" class="card" hidden>
-      <div class="muted">أضِف مادة ودرجة ونوع التقييم (شهر أول، شهر ثانٍ، نصف السنة، نهائي...).</div>
-      <div class="row cols-4" style="margin-bottom:10px">
-        <input id="gSubject" placeholder="اسم المادة" />
-        <input id="gScore" placeholder="الدرجة" type="number" min="0" max="100" />
-        <select id="gType">
-          <option value="شهر 1">شهر 1</option>
-          <option value="شهر 2">شهر 2</option>
-          <option value="نصف السنة">نصف السنة</option>
-          <option value="نهائي">نهائي</option>
-          <option value="عملي">عملي</option>
-          <option value="سعي">سعي</option>
-        </select>
-        <button class="btn success" id="addGrade">➕ إضافة درجة</button>
+      <div class="row cols-3">
+        <div class="input-icon"><span>📘</span><input id="gSubject" placeholder="المادة" /></div>
+        <div class="input-icon"><span>🔢</span><input id="gScore" placeholder="الدرجة" type="number" /></div>
+        <button class="btn success" id="addGrade">➕</button>
       </div>
-
-      <table>
-        <thead><tr><th>#</th><th>المادة</th><th>الدرجة</th><th>النوع</th><th>حذف</th></tr></thead>
-        <tbody id="gradesBody"></tbody>
-      </table>
+      <table><thead><tr><th>#</th><th>📘 المادة</th><th>🔢 الدرجة</th><th>❌ حذف</th></tr></thead><tbody id="gradesBody"></tbody></table>
     </section>
 
     <!-- NOTES -->
     <section id="notes" class="card" hidden>
-      <div class="muted">دوّن ملاحظاتك هنا. يتم الحفظ آليًا مع كل تغيير.</div>
-      <textarea id="notesText" placeholder="اكتب ملاحظاتك..."></textarea>
+      <div class="row cols-3">
+        <div class="input-icon"><span>📅</span><input id="nDay" placeholder="اليوم" /></div>
+        <div class="input-icon"><span>📘</span><input id="nSubject" placeholder="المادة" /></div>
+        <div class="input-icon"><span>💡</span><input id="nText" placeholder="الملاحظة" /></div>
+        <button class="btn success" id="addNote">➕</button>
+      </div>
+      <table><thead><tr><th>#</th><th>📅 اليوم</th><th>📘 المادة</th><th>💡 الملاحظة</th><th>❌ حذف</th></tr></thead><tbody id="notesBody"></tbody></table>
     </section>
 
-    <!-- BACKUP -->
-    <section id="backup" class="card" hidden>
-      <div class="muted">تصدير واستيراد نسخة احتياطية محلية (JSON). مفيد لنقل بياناتك إلى جهاز آخر.</div>
-      <div class="row cols-2" style="margin-bottom:10px">
-        <button class="btn" id="exportBtn">💾 تصدير JSON</button>
-        <label class="btn" for="importFile">📥 استيراد JSON
-          <input id="importFile" type="file" accept="application/json" hidden />
-        </label>
+    <!-- HOMEWORKS -->
+    <section id="homeworks" class="card" hidden>
+      <div class="row cols-3">
+        <div class="input-icon"><span>📅</span><input id="hDay" placeholder="اليوم" /></div>
+        <div class="input-icon"><span>📘</span><input id="hSubject" placeholder="المادة" /></div>
+        <div class="input-icon"><span>📌</span><input id="hTask" placeholder="الواجب" /></div>
+        <button class="btn success" id="addHomework">➕</button>
       </div>
-      <div class="hint">* لا تُرسل أي بيانات لخوادم خارجية — كل شيء محفوظ محليًا في المتصفح عبر LocalStorage.</div>
+      <table><thead><tr><th>#</th><th>📅 اليوم</th><th>📘 المادة</th><th>📌 الواجب</th><th>❌ حذف</th></tr></thead><tbody id="homeworksBody"></tbody></table>
     </section>
 
     <footer>
-      <button class="btn primary" id="saveBtn">🧷 حفظ</button>
-      <button class="btn warn" id="sortBtn">↕️ ترتيب الحصص حسب الوقت</button>
-      <button class="btn danger" id="resetBtn">♻️ إعادة تعيين (اختيارية)</button>
-      <span class="hint" id="saveState">تم الحفظ.</span>
+      <button class="btn primary" id="saveBtn">💾 حفظ</button>
     </footer>
   </div>
 
+  <div id="toast">✅ تم الحفظ بنجاح</div>
+
   <script>
-    // ===== Telegram WebApp Integration =====
     const tg = window.Telegram?.WebApp;
-    const initDataUnsafe = tg?.initDataUnsafe || {};
-    if (tg){
-      tg.expand();
-      tg.setHeaderColor('secondary_bg_color');
-      tg.setBackgroundColor('#0f172a');
-      tg.MainButton.setParams({text: 'حفظ', color: '#3b82f6', text_color: '#ffffff'});
-      tg.MainButton.onClick(() => doSave());
-    }
+    if(tg){ tg.expand(); tg.MainButton.hide(); }
+    const user = tg?.initDataUnsafe?.user;
 
-    const userNameEl = document.getElementById('userName');
-    const user = initDataUnsafe.user;
-    if (user){
-      userNameEl.textContent = `مرحبًا، ${user.first_name || ''} ${user.last_name || ''}`.trim();
-    }
+    const state = { schedule:[], grades:[], notes:[], homeworks:[] };
 
-    // ===== Data Model & Storage =====
-    const DAYS = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
-    const DEFAULT_DATA = {
-      schedule: Object.fromEntries(DAYS.map(d => [d, []])),
-      grades: [],
-      notes: ''
-    };
-
-    const storageKeyBase = 'miniapp_schedule_v1';
-    const uid = user?.id ? String(user.id) : 'guest';
-    const storageKey = `${storageKeyBase}:${uid}`;
-
-    let state = loadState();
-    let currentDay = DAYS[0];
-
-    function loadState(){
-      try{
-        const raw = localStorage.getItem(storageKey);
-        if(!raw){
-          // migrate from generic key if exists
-          const legacy = localStorage.getItem(storageKeyBase);
-          if (legacy){
-            const parsed = JSON.parse(legacy);
-            localStorage.setItem(storageKey, JSON.stringify(parsed));
-            return parsed;
-          }
-          return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        }
-        const parsed = JSON.parse(raw);
-        // ensure all days exist
-        for (const d of DAYS){ if (!parsed.schedule[d]) parsed.schedule[d] = []; }
-        if (!Array.isArray(parsed.grades)) parsed.grades = [];
-        if (typeof parsed.notes !== 'string') parsed.notes = '';
-        return parsed;
-      }catch(e){
-        console.error('Load failed', e);
-        return JSON.parse(JSON.stringify(DEFAULT_DATA));
-      }
-    }
-
-    function saveState(){
-      localStorage.setItem(storageKey, JSON.stringify(state));
-      showSaved();
-    }
-
-    function showSaved(){
-      const el = document.getElementById('saveState');
-      el.textContent = 'تم الحفظ.';
-      if (tg){ tg.HapticFeedback?.notificationOccurred('success'); }
-      setTimeout(()=>{ el.textContent = ''; }, 1500);
-    }
-
-    // ===== UI: Tabs =====
+    // Tabs
     document.querySelectorAll('.tab').forEach(btn=>{
       btn.addEventListener('click',()=>{
         document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
         btn.classList.add('active');
-        const tab = btn.dataset.tab;
-        document.querySelectorAll('section').forEach(s => s.hidden = true);
-        document.getElementById(tab).hidden = false;
+        document.querySelectorAll('section').forEach(s=>s.hidden=true);
+        document.getElementById(btn.dataset.tab).hidden=false;
       });
     });
 
-    // ===== UI: Days Chips =====
-    const daysEl = document.getElementById('days');
-    DAYS.forEach((d,i)=>{
-      const chip = document.createElement('button');
-      chip.className = 'chip' + (i===0?' active':'');
-      chip.textContent = d;
-      chip.addEventListener('click', ()=>{
-        currentDay = d;
-        document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-        chip.classList.add('active');
-        renderPeriods();
-      });
-      daysEl.appendChild(chip);
-    });
+    // Schedule
+    const periodsBody=document.getElementById('periodsBody');
+    document.getElementById('addPeriod').onclick=()=>{
+      const time=document.getElementById('periodTime').value;
+      const sub=document.getElementById('periodSubject').value;
+      if(!time||!sub)return;
+      state.schedule.push({time,subject:sub});
+      renderTable(state.schedule,periodsBody,['time','subject']);
+    };
 
-    // ===== SCHEDULE: Add / Render / Delete =====
-    const periodsBody = document.getElementById('periodsBody');
-    document.getElementById('addPeriod').addEventListener('click', ()=>{
-      const time = document.getElementById('periodTime').value.trim();
-      const subject = document.getElementById('periodSubject').value.trim();
-      const place = document.getElementById('periodPlace').value.trim();
-      if(!time || !subject){
-        alert('الوقت واسم المادة حقول مطلوبة');
-        return;
+    // Grades
+    const gradesBody=document.getElementById('gradesBody');
+    document.getElementById('addGrade').onclick=()=>{
+      const sub=document.getElementById('gSubject').value;
+      const score=document.getElementById('gScore').value;
+      if(!sub||!score)return;
+      state.grades.push({subject:sub,score});
+      renderTable(state.grades,gradesBody,['subject','score']);
+    };
+
+    // Notes
+    const notesBody=document.getElementById('notesBody');
+    document.getElementById('addNote').onclick=()=>{
+      const d=document.getElementById('nDay').value;
+      const s=document.getElementById('nSubject').value;
+      const t=document.getElementById('nText').value;
+      if(!d||!s||!t)return;
+      state.notes.push({day:d,subject:s,text:t});
+      renderTable(state.notes,notesBody,['day','subject','text']);
+    };
+
+    // Homeworks
+    const homeworksBody=document.getElementById('homeworksBody');
+    document.getElementById('addHomework').onclick=()=>{
+      const d=document.getElementById('hDay').value;
+      const s=document.getElementById('hSubject').value;
+      const t=document.getElementById('hTask').value;
+      if(!d||!s||!t)return;
+      state.homeworks.push({day:d,subject:s,task:t});
+      renderTable(state.homeworks,homeworksBody,['day','subject','task']);
+    };
+
+    // Generic render
+    function renderTable(arr,tbody,fields){
+      tbody.innerHTML='';
+      arr.forEach((row,i)=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${i+1}</td>${fields.map(f=>`<td>${row[f]}</td>`).join('')}<td><button class='btn danger' data-i='${i}'>🗑️</button></td>`;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll('button').forEach(btn=>{
+        btn.onclick=()=>{arr.splice(btn.dataset.i,1);renderTable(arr,tbody,fields)};
+      });
+    }
+
+    // Toast
+    function showToast(){
+      const toast=document.getElementById("toast");
+      toast.className="show";
+      setTimeout(()=>{ toast.className=toast.className.replace("show",""); },3000);
+    }
+
+    // Save
+    document.getElementById('saveBtn').onclick=()=>{
+      if(tg){
+        tg.sendData(JSON.stringify({user,state}));
       }
-      state.schedule[currentDay].push({time,subject,place});
-      saveState();
-      document.getElementById('periodTime').value='';
-      document.getElementById('periodSubject').value='';
-      document.getElementById('periodPlace').value='';
-      renderPeriods();
-    });
-
-    function renderPeriods(){
-      const rows = state.schedule[currentDay];
-      periodsBody.innerHTML = '';
-      rows.forEach((r,idx)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${idx+1}</td><td>${r.time}</td><td>${r.subject}</td><td>${r.place||''}</td>
-          <td><button class="btn danger" data-i="${idx}">حذف</button></td>`;
-        periodsBody.appendChild(tr);
-      });
-      periodsBody.querySelectorAll('button[data-i]').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-          const i = +btn.getAttribute('data-i');
-          state.schedule[currentDay].splice(i,1);
-          saveState();
-          renderPeriods();
-        })
-      });
-    }
-
-    // ===== GRADES =====
-    const gradesBody = document.getElementById('gradesBody');
-    document.getElementById('addGrade').addEventListener('click', ()=>{
-      const subject = document.getElementById('gSubject').value.trim();
-      const score = Number(document.getElementById('gScore').value);
-      const type = document.getElementById('gType').value;
-      if(!subject || isNaN(score)) return alert('يرجى إدخال اسم المادة والدرجة');
-      state.grades.push({subject,score,type});
-      saveState();
-      document.getElementById('gSubject').value='';
-      document.getElementById('gScore').value='';
-      renderGrades();
-    });
-
-    function renderGrades(){
-      gradesBody.innerHTML = '';
-      state.grades.forEach((g,idx)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${idx+1}</td><td>${g.subject}</td><td>${g.score}</td><td>${g.type}</td>
-          <td><button class="btn danger" data-i="${idx}">حذف</button></td>`;
-        gradesBody.appendChild(tr);
-      });
-      gradesBody.querySelectorAll('button[data-i]').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-          const i = +btn.getAttribute('data-i');
-          state.grades.splice(i,1);
-          saveState();
-          renderGrades();
-        })
-      });
-    }
-
-    // ===== NOTES =====
-    const notesText = document.getElementById('notesText');
-    notesText.addEventListener('input', ()=>{
-      state.notes = notesText.value;
-      saveState();
-    });
-
-    // ===== Backup (Export / Import) =====
-    document.getElementById('exportBtn').addEventListener('click', ()=>{
-      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-${uid}-${new Date().toISOString().slice(0,10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('importFile').addEventListener('change', (e)=>{
-      const file = e.target.files?.[0];
-      if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try{
-          const obj = JSON.parse(reader.result);
-          // minimal validation
-          if(!obj || !obj.schedule) throw new Error('ملف غير صالح');
-          state = obj;
-          // ensure keys
-          for (const d of DAYS){ if (!state.schedule[d]) state.schedule[d] = []; }
-          saveState();
-          notesText.value = state.notes || '';
-          renderPeriods();
-          renderGrades();
-          alert('تم الاستيراد بنجاح');
-        }catch(err){ alert('تعذر قراءة الملف'); }
-      };
-      reader.readAsText(file);
-    });
-
-    // ===== Sorting by time (simple parser HH:MM at start) =====
-    document.getElementById('sortBtn').addEventListener('click', ()=>{
-      const parseStart = (t)=>{
-        const m = /^(\d{1,2}):(\d{2})/.exec(t||'');
-        if(!m) return 0;
-        return (+m[1])*60 + (+m[2]);
-      };
-      state.schedule[currentDay].sort((a,b)=> parseStart(a.time) - parseStart(b.time));
-      saveState();
-      renderPeriods();
-    });
-
-    // ===== Save / Reset Buttons =====
-    document.getElementById('saveBtn').addEventListener('click', doSave);
-    function doSave(){ saveState(); if(tg){ tg.MainButton.hide(); } }
-
-    document.getElementById('resetBtn').addEventListener('click', ()=>{
-      if(!confirm('هل تريد بالتأكيد حذف كل البيانات لهذا المستخدم على هذا الجهاز؟')) return;
-      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveState();
-      notesText.value = '';
-      renderPeriods();
-      renderGrades();
-    });
-
-    // ===== Initial Render =====
-    function init(){
-      // Prefill
-      notesText.value = state.notes || '';
-      renderPeriods();
-      renderGrades();
-    }
-    init();
+      showToast();
+    };
   </script>
 </body>
 </html>
